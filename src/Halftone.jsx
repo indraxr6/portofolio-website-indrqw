@@ -122,8 +122,6 @@ export default function Halftone({ edge = 'top', className = '' }) {
     // Redraw when the theme changes (color comes from --ink)
     const mo = new MutationObserver(draw)
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
-    const scheme = window.matchMedia('(prefers-color-scheme: dark)')
-    scheme.addEventListener('change', draw)
 
     document.addEventListener('visibilitychange', start)
     reduce.addEventListener('change', start)
@@ -136,7 +134,6 @@ export default function Halftone({ edge = 'top', className = '' }) {
       io.disconnect()
       ro.disconnect()
       mo.disconnect()
-      scheme.removeEventListener('change', draw)
       document.removeEventListener('visibilitychange', start)
       reduce.removeEventListener('change', start)
     }

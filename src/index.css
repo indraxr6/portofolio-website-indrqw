@@ -1,0 +1,125 @@
+:root {
+  --paper: #fafaf9;
+  --ink: #1a1c1e;
+  --muted: #5e646a;
+  --rule: #e2e4e3;
+  --accent: #0b6e4f;
+  --accent-soft: #dcefe6;
+  --on-accent: #ffffff;
+
+  --font: 'Schibsted Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --measure: 42rem;
+  --gutter: clamp(1.5rem, 5vw, 2.5rem);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #121518;
+    --ink: #e6e8e7;
+    --muted: #9aa1a7;
+    --rule: #2a2f33;
+    --accent: #4fc59a;
+    --accent-soft: #173a2d;
+    --on-accent: #0c1f18;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --paper: #121518;
+  --ink: #e6e8e7;
+  --muted: #9aa1a7;
+  --rule: #2a2f33;
+  --accent: #4fc59a;
+  --accent-soft: #173a2d;
+  --on-accent: #0c1f18;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  /* leaves room for the sticky section bar on narrow screens */
+  scroll-padding-top: 4.5rem;
+}
+
+@media (min-width: 70rem) {
+  html {
+    scroll-padding-top: 2rem;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
